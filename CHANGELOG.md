@@ -16,7 +16,7 @@
 ### Notes
 
 - No entity for `stdout` / `stderr`: an HA sensor state is capped at 255 characters and process
-  output routinely exceeds it. [ROADMAP.md](ROADMAP.md) has the opt-in version.
+  output routinely exceeds it. ROADMAP.md has the opt-in version.
 - Discovery is built once from the procs file, which is read at start. Adding a process still needs
   a restart — also in the roadmap.
 
@@ -83,5 +83,4 @@ features from [ddlsmurf's PR #1](https://github.com/hobbyquaker/mqttpc/pull/1).
 
 - `drop` as the default for stdout and stderr — it is not backwards compatible, and a process that
   silently publishes nothing is a confusing default.
-- The retained-message cleanup timer, and multi-level instance names. See
-  [ROADMAP.md](ROADMAP.md).
+- The retained-message cleanup timer, and multi-level instance names. See ROADMAP.md.

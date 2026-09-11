@@ -180,8 +180,8 @@ The output modes, buffering, `stdinFromSpawnPayload` and `enqueueSpawns` come fr
 [ddlsmurf](https://github.com/ddlsmurf)'s [PR #1](https://github.com/hobbyquaker/mqttpc/pull/1),
 which also found the `pipe` and exit-signal bugs independently. Thank you.
 
-[ROADMAP.md](ROADMAP.md) has what is not in yet — a sudoers snippet generator, and specialised
-modes for systemd units and journal logs.
+Ideas that are not in yet include a sudoers snippet generator and specialised modes for systemd
+units and journal logs.
 
 ## License
 
