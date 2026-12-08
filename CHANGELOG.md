@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.1
+
+### Fixed
+
+- **Home Assistant refused every device** with "Invalid MQTT device discovery payload … not a
+  valid option at 'availability[0].availability_template'" and created neither the bridge nor any
+  process device. The availability entry of the discovery payload carried `avty_tpl`, which Home
+  Assistant does not allow inside an availability list; mqtt-interfaces-core fixed that in 0.15.2,
+  but 2.1.0 was locked to 0.15.0, and an install that kept its older core still had it. mqttpc now
+  requires mqtt-interfaces-core `^0.18.0`. A test checks that the availability entries of every
+  device carry `val_tpl` and never `avty_tpl`.
+
 ## 2.1.0
 
 ### Added

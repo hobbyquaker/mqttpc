@@ -9,6 +9,8 @@
 import {test, describe} from 'node:test';
 import assert from 'node:assert/strict';
 
+import {devicePayload} from 'mqtt-interfaces-core';
+
 import {discoveryModel} from '../lib/hadiscovery.js';
 
 const PROCS = {
@@ -127,5 +129,24 @@ describe('the bridge device', () => {
         const blocks = discoveryModel({name: 'pc', procs: {}});
         assert.equal(blocks.length, 1);
         assert.equal(blocks[0].components.running.p, 'sensor');
+    });
+});
+
+describe('availability', () => {
+    test('every device payload names its availability with val_tpl, never avty_tpl', () => {
+        // Home Assistant refuses the whole device when an availability entry carries avty_tpl
+        // (it expands to availability_template, which a list entry does not allow); every device
+        // here takes the core's default availability
+        const pkg = {name: 'mqttpc', version: '0.0.0'};
+        for (const block of model()) {
+            const {payload} = devicePayload({pkg, name: 'pc', ...block});
+            assert.ok(payload.avty.length > 0, `${block.id} has no availability`);
+            for (const entry of payload.avty) {
+                assert.equal(entry.t, 'pc/connected');
+                assert.equal(typeof entry.val_tpl, 'string');
+                assert.equal(entry.avty_tpl, undefined);
+                assert.equal(entry.availability_template, undefined);
+            }
+        }
     });
 });
